@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daraz Deals Hub - Best Online Offers & Discounts</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        daraz: {
+                            orange: '#f57224',
+                            darkorange: '#d95a10',
+                            navy: '#0f172a',
+                            light: '#f8fafc',
+                            card: '#ffffff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col custom-scrollbar">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-daraz-orange to-red-600 text-white text-xs md:text-sm py-2 px-4 text-center font-medium shadow-sm flex items-center justify-between">
+        <div class="container mx-auto flex justify-between items-center">
+            <p class="flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-yellow-300 animate-pulse"></i>
+                <span>Exclusive Daraz Deals & Affiliate Discounts - Updated Daily!</span>
+            </p>
+            <div class="hidden sm:flex items-center gap-4 text-xs">
+                <span><i class="fa-solid fa-shield-check mr-1"></i> Verified Links</span>
+                <span><i class="fa-solid fa-truck-fast mr-1"></i> Fast Redirect</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" onclick="showStorefront()" class="flex items-center gap-2 group">
+                <div class="bg-daraz-orange text-white p-2 rounded-xl font-black text-xl shadow-md group-hover:bg-daraz-darkorange transition">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">
+                        Daraz<span class="text-daraz-orange">Deals</span>
+                    </span>
+                    <span class="text-[10px] text-slate-500 font-medium tracking-wider uppercase">Official Affiliate Showcase</span>
+                </div>
+            </a>
+
+            <!-- Search Bar (Live Filtering) -->
+            <div class="flex-1 max-w-xl mx-4 hidden md:block">
+                <div class="relative">
+                    <input type="text" id="searchInput" oninput="handleSearch()" 
+                        placeholder="Search top offers, electronics, fashion, gadgets..." 
+                        class="w-full pl-10 pr-10 py-2.5 bg-slate-100 border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-daraz-orange focus:bg-white transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+                    <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3.5 top-3 text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Header Action Buttons -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleAdminView()" id="adminToggleBtn" 
+                    class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition shadow-md hover:shadow-lg">
+                    <i class="fa-solid fa-lock text-yellow-400" id="adminToggleIcon"></i>
+                    <span id="adminToggleText">Admin Login</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Input -->
+        <div class="p-3 bg-slate-50 border-t border-slate-200 md:hidden">
+            <div class="relative">
+                <input type="text" id="mobileSearchInput" oninput="handleMobileSearch()" 
+                    placeholder="Search deals..." 
+                    class="w-full pl-9 pr-8 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-daraz-orange">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 container mx-auto px-4 py-6">
+
+        <!-- DEDICATED ADMIN LOGIN PAGE VIEW (Hidden by default) -->
+        <div id="loginView" class="hidden my-8 max-w-md mx-auto">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden">
+                <!-- Login Banner Header -->
+                <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-daraz-navy text-white p-8 text-center relative">
+                    <div class="w-16 h-16 bg-daraz-orange text-white rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl font-black shadow-lg">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h1 class="text-2xl font-extrabold tracking-tight">Admin Portal Login</h1>
+                    <p class="text-slate-300 text-xs mt-1">Authenticate to access the Daraz Affiliate Dashboard</p>
+                </div>
+
+                <!-- Login Form -->
+                <form onsubmit="handleAdminLogin(event)" class="p-6 sm:p-8 space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="adminPasswordPageInput" required placeholder="Enter password..." 
+                                class="w-full bg-slate-50 border border-slate-300 rounded-xl py-3 pl-10 pr-10 text-sm focus:ring-2 focus:ring-daraz-orange focus:bg-white focus:outline-none transition">
+                            <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-slate-400"></i>
+                            <button type="button" onclick="togglePasswordVisibility('adminPasswordPageInput', 'loginEyeIcon')" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600">
+                                <i id="loginEyeIcon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <p id="adminAuthPageError" class="text-red-500 text-[11px] font-semibold mt-2 hidden flex items-center gap-1">
+                            <i class="fa-solid fa-circle-exclamation"></i> Incorrect password. Default is <span class="underline font-bold">subodh@1234</span>
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+                        <i class="fa-solid fa-lock text-daraz-orange text-base shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-bold text-slate-800 block mb-0.5">Authorized Access Only</span>
+                            Enter <code class="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-mono text-slate-900 font-bold">subodh@1234</code> to log in.
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-daraz-orange hover:bg-daraz-darkorange text-white text-xs font-bold transition shadow-lg flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Log In to Dashboard</span>
+                        </button>
+
+                        <button type="button" onclick="showStorefront()" class="w-full py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Return to Storefront</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- PUBLIC STOREFRONT VIEW -->
+        <div id="storefrontView" class="space-y-8">
+
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-r from-slate-900 via-slate-800 to-daraz-navy text-white rounded-3xl overflow-hidden shadow-xl">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center opacity-20"></div>
+                <div class="relative p-6 sm:p-10 md:p-12 max-w-2xl">
+                    <span class="inline-block bg-daraz-orange text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 shadow">
+                        <i class="fa-solid fa-fire mr-1"></i> Trending Discounts
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+                        Shop Verified Deals Directly on <span class="text-daraz-orange">Daraz</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base mb-6">
+                        Explore hand-picked original products, flash discounts, and verified affiliate deals. Save more with direct store links.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#catalogue" class="bg-daraz-orange hover:bg-daraz-darkorange text-white font-bold px-6 py-3 rounded-xl transition shadow-lg flex items-center gap-2">
+                            <span>Browse Deals</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <div class="flex items-center gap-2 text-xs text-slate-300 bg-white/10 px-4 py-3 rounded-xl backdrop-blur-sm">
+                            <i class="fa-solid fa-clock text-yellow-400 text-base"></i>
+                            <div>
+                                <p class="font-semibold text-white">Daily Updates</p>
+                                <p class="text-[11px] text-slate-300">Links refreshed regularly</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flash Sale Strip -->
+            <div class="bg-gradient-to-r from-red-600 to-daraz-orange rounded-2xl p-4 sm:p-6 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-3 rounded-xl text-2xl">
+                        <i class="fa-solid fa-bolt text-yellow-300 animate-bounce"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black uppercase tracking-wide">Flash Sale Deals</h2>
+                        <p class="text-xs text-red-100">Grab these popular products at minimum prices on Daraz!</p>
+                    </div>
+                </div>
+
+                <!-- Timer -->
+                <div class="flex items-center gap-2 text-center">
+                    <span class="text-xs font-semibold mr-1">Ends in:</span>
+                    <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-white/10 font-mono font-bold text-sm" id="timerHours">08</div>
+                    <span>:</span>
+                    <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-white/10 font-mono font-bold text-sm" id="timerMinutes">42</div>
+                    <span>:</span>
+                    <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-white/10 font-mono font-bold text-sm" id="timerSeconds">19</div>
+                </div>
+            </div>
+
+            <!-- Categories and Filter Toolbar -->
+            <div id="catalogue" class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <span>Featured Product Deals</span>
+                            <span id="productCountBadge" class="bg-slate-200 text-slate-700 text-xs px-2.5 py-0.5 rounded-full font-semibold">0</span>
+                        </h2>
+                        <p class="text-xs text-slate-500">Click any product to buy directly through our official Daraz affiliate links</p>
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <div class="flex items-center gap-2">
+                        <label for="sortSelect" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Sort By:</label>
+                        <select id="sortSelect" onchange="renderStorefrontProducts()" class="bg-white border border-slate-300 text-slate-700 text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-daraz-orange font-medium">
+                            <option value="featured">Featured / Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar" id="categoryContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Dynamic Product Cards populated here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyStorefrontState" class="hidden bg-white rounded-2xl p-12 text-center border border-slate-200 shadow-sm">
+                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-1">No products found</h3>
+                <p class="text-sm text-slate-500 mb-4">Try clearing your search query or selecting a different category filter.</p>
+                <button onclick="resetFilters()" class="bg-daraz-orange text-white px-4 py-2 rounded-xl text-xs font-semibold hover:bg-daraz-darkorange transition">
+                    Reset All Filters
+                </button>
+            </div>
+
+        </div>
+
+        <!-- ADMIN DASHBOARD VIEW (Hidden by default) -->
+        <div id="adminView" class="hidden space-y-8">
+            
+            <!-- Dashboard Header -->
+            <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <span class="text-xs font-bold text-daraz-orange uppercase tracking-wider">Protected Control Panel</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Affiliate Management Dashboard</h1>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                        Add, modify or update Daraz affiliate links. Changes automatically sync to the public storefront.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="openProductModal()" class="bg-daraz-orange hover:bg-daraz-darkorange text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add New Product</span>
+                    </button>
+                    <button onclick="openChangePasswordModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-key text-yellow-400"></i>
+                        <span>Change Password</span>
+                    </button>
+                    <button onclick="logoutAdmin()" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Lock & Logout</span>
+                    </button>
+                    <button onclick="exportData()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Export Backup</span>
+                    </button>
+                    <button onclick="resetToDefaults()" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition">
+                        Reset Defaults
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Analytics Overview -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Total Products</p>
+                        <h3 class="text-2xl font-black text-slate-800" id="statTotalProducts">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Affiliate Clicks</p>
+                        <h3 class="text-2xl font-black text-slate-800" id="statTotalClicks">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 bg-orange-50 text-daraz-orange rounded-xl flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Active Categories</p>
+                        <h3 class="text-2xl font-black text-slate-800" id="statTotalCategories">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Avg Discount</p>
+                        <h3 class="text-2xl font-black text-slate-800" id="statAvgDiscount">0%</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Link Replacer Box -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-link text-daraz-orange"></i>
+                    <h3 class="font-bold text-slate-800">Quick Affiliate Link Replacer</h3>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Select a product and quickly swap its Daraz affiliate URL without editing the whole record.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <select id="quickSelectProduct" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-daraz-orange">
+                        <!-- Populated dynamically -->
+                    </select>
+                    <input type="url" id="quickAffiliateUrl" placeholder="Paste new Daraz Affiliate Link (e.g. https://s.daraz.com.np/...)" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-daraz-orange">
+                    <button onclick="applyQuickLinkUpdate()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs p-3 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Update Link Instantly</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Table: Manage All Products -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">All Affiliate Products</h3>
+                        <p class="text-xs text-slate-500">Manage links, edit details, or remove products</p>
+                    </div>
+
+                    <div class="relative max-w-xs w-full">
+                        <input type="text" id="adminTableSearch" oninput="renderAdminTable()" placeholder="Filter table..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-daraz-orange">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 uppercase tracking-wider">
+                                <th class="p-4">Product Details</th>
+                                <th class="p-4">Category</th>
+                                <th class="p-4">Pricing (NPR)</th>
+                                <th class="p-4">Affiliate URL</th>
+                                <th class="p-4 text-center">Clicks</th>
+                                <th class="p-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-slate-200">
+                            <!-- Dynamic Table Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 text-xs border-t border-slate-800 mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-3">
+                        <div class="bg-daraz-orange text-white p-1.5 rounded-lg font-bold">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <span class="text-base font-bold text-white">DarazDeals Hub</span>
+                    </a>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Your trusted portal for genuine product recommendations and direct affiliate deals from Daraz e-commerce platform.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Quick Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#catalogue" onclick="filterByCategory('All')" class="hover:text-daraz-orange transition">All Deals</a></li>
+                        <li><a href="#catalogue" onclick="filterByCategory('Electronics')" class="hover:text-daraz-orange transition">Electronics</a></li>
+                        <li><a href="#catalogue" onclick="filterByCategory('Fashion')" class="hover:text-daraz-orange transition">Fashion & Apparel</a></li>
+                        <li><a href="#catalogue" onclick="filterByCategory('Home & Kitchen')" class="hover:text-daraz-orange transition">Home & Appliances</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Affiliate Disclosure</h4>
+                    <p class="text-slate-400 leading-relaxed">
+                        This website participates in the Daraz Affiliate Program. When you click on product links and make purchases on Daraz, we may earn a referral commission at no extra cost to you.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Admin Quick Switch</h4>
+                    <p class="mb-3 text-slate-400">Need to update affiliate links or add new hot deals?</p>
+                    <button onclick="toggleAdminView()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-xl transition border border-slate-700">
+                        Open Dashboard
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between text-slate-500 gap-4">
+                <p>&copy; 2026 DarazDeals Affiliate Platform. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <span><i class="fa-solid fa-lock text-emerald-500 mr-1"></i> SSL Encrypted Links</span>
+                    <span><i class="fa-solid fa-check-circle text-daraz-orange mr-1"></i> Verified Merchant</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS & TOAST NOTIFICATIONS -->
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-6 border border-slate-200 text-center">
+            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1" id="confirmModalTitle">Are you sure?</h3>
+            <p class="text-xs text-slate-500 mb-6" id="confirmModalMessage">This action cannot be undone.</p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeConfirmModal()" class="w-full py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                    Cancel
+                </button>
+                <button id="confirmModalActionBtn" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl p-6 border border-slate-200">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-key text-daraz-orange"></i>
+                    <span>Change Admin Password</span>
+                </h3>
+                <button onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleChangePassword(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Current Password *</label>
+                    <input type="password" id="currPassInput" required placeholder="Enter current password" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">New Password *</label>
+                    <input type="password" id="newPassInput" minlength="4" required placeholder="At least 4 characters" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Confirm New Password *</label>
+                    <input type="password" id="confirmPassInput" minlength="4" required placeholder="Re-enter new password" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeChangePasswordModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-daraz-orange hover:bg-daraz-darkorange text-white text-xs font-bold transition shadow">
+                        Save Password
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl custom-scrollbar">
+            <div class="p-6 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+                <h3 class="text-lg font-bold text-slate-900" id="modalTitle">Add New Affiliate Product</h3>
+                <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-600 p-2">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="productForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editProductId">
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Product Title *</label>
+                    <input type="text" id="formTitle" required placeholder="e.g. Wireless Noise Cancelling Earbuds" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+                        <select id="formCategory" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                            <option value="Electronics">Electronics</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Beauty & Care">Beauty & Care</option>
+                            <option value="Sports & Outdoor">Sports & Outdoor</option>
+                            <option value="Flash Sale">Flash Sale</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Badge Tag</label>
+                        <select id="formBadge" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                            <option value="Hot Deal">Hot Deal</option>
+                            <option value="Top Rated">Top Rated</option>
+                            <option value="Best Seller">Best Seller</option>
+                            <option value="Limited Stock">Limited Stock</option>
+                            <option value="New Arrival">New Arrival</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Discount Price (NPR) *</label>
+                        <input type="number" id="formPrice" required placeholder="2499" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Original Price (NPR) *</label>
+                        <input type="number" id="formOriginalPrice" required placeholder="4999" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rating (1 to 5)</label>
+                        <input type="number" id="formRating" step="0.1" min="1" max="5" value="4.8" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Daraz Affiliate URL *</label>
+                    <input type="url" id="formAffiliateUrl" required placeholder="https://s.daraz.com.np/s/..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                    <p class="text-[10px] text-slate-400 mt-1">This is the link users are sent to when clicking "Buy on Daraz".</p>
+                </div>
+
+                <!-- Product Image Upload / Picker Section -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Product Image *</label>
+                    
+                    <!-- Hidden field storing image source -->
+                    <input type="hidden" id="formImageUrl">
+
+                    <!-- Mode Toggle Tabs -->
+                    <div class="flex items-center gap-3 mb-2.5 text-xs border-b border-slate-200 pb-2">
+                        <button type="button" id="tabUploadBtn" onclick="switchImageTab('upload')" class="font-bold text-daraz-orange border-b-2 border-daraz-orange pb-1 px-1">
+                            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Image
+                        </button>
+                        <button type="button" id="tabPresetBtn" onclick="switchImageTab('preset')" class="text-slate-500 font-medium hover:text-slate-700 pb-1 px-1">
+                            <i class="fa-solid fa-images mr-1"></i> Sample Presets
+                        </button>
+                        <button type="button" id="tabUrlBtn" onclick="switchImageTab('url')" class="text-slate-500 font-medium hover:text-slate-700 pb-1 px-1">
+                            <i class="fa-solid fa-link mr-1"></i> Web URL
+                        </button>
+                    </div>
+
+                    <!-- Tab 1: File Upload & Drag & Drop Box -->
+                    <div id="imageUploadArea" class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-5 text-center hover:bg-slate-100 hover:border-daraz-orange transition cursor-pointer relative" onclick="document.getElementById('formFileInput').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)">
+                        <input type="file" id="formFileInput" accept="image/*" class="hidden" onchange="handleImageFileUpload(event)">
+                        <div id="uploadPlaceholder" class="space-y-1">
+                            <div class="w-11 h-11 bg-orange-100 text-daraz-orange rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl shadow-sm">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <p class="text-xs font-bold text-slate-800">Click to upload photo or drag & drop</p>
+                            <p class="text-[10px] text-slate-400">Supports PNG, JPG, JPEG, WEBP files</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Sample Presets -->
+                    <div id="imagePresetArea" class="hidden grid grid-cols-4 gap-2 pt-1">
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=400&q=80', 'Audio Gadget')" class="group relative rounded-xl overflow-hidden border border-slate-200 aspect-square hover:border-daraz-orange transition">
+                            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                            <span class="absolute inset-0 bg-slate-900/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition">Select</span>
+                        </button>
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=400&q=80', 'Smart Watch')" class="group relative rounded-xl overflow-hidden border border-slate-200 aspect-square hover:border-daraz-orange transition">
+                            <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                            <span class="absolute inset-0 bg-slate-900/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition">Select</span>
+                        </button>
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80', 'Sneakers')" class="group relative rounded-xl overflow-hidden border border-slate-200 aspect-square hover:border-daraz-orange transition">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                            <span class="absolute inset-0 bg-slate-900/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition">Select</span>
+                        </button>
+                        <button type="button" onclick="selectPresetImage('https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=400&q=80', 'Appliance')" class="group relative rounded-xl overflow-hidden border border-slate-200 aspect-square hover:border-daraz-orange transition">
+                            <img src="https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                            <span class="absolute inset-0 bg-slate-900/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition">Select</span>
+                        </button>
+                    </div>
+
+                    <!-- Tab 3: Web URL Input Box -->
+                    <div id="imageUrlArea" class="hidden space-y-2">
+                        <div class="relative">
+                            <input type="url" id="formImageUrlInput" oninput="handleUrlImageInput()" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 pl-9 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none">
+                            <i class="fa-solid fa-link absolute left-3 top-3 text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview Container -->
+                    <div id="imagePreviewContainer" class="hidden mt-3 p-2.5 bg-slate-100 rounded-2xl border border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img id="imagePreview" src="" alt="Preview" class="w-12 h-12 object-cover rounded-xl border border-slate-300 bg-white">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800" id="previewFileName">Selected Image</p>
+                                <span class="text-[10px] text-emerald-600 font-semibold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1 w-fit mt-0.5">
+                                    <i class="fa-solid fa-circle-check"></i> Image Loaded
+                                </span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeSelectedImage()" class="text-red-500 hover:text-red-700 bg-white hover:bg-red-50 p-2 rounded-xl text-xs transition border border-slate-200 shadow-sm" title="Remove Photo">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+
+                    <p id="imageErrorMsg" class="text-red-500 text-[11px] font-semibold mt-1.5 hidden flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation"></i> Please upload or select an image file for this product.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Description / Highlights</label>
+                    <textarea id="formDescription" rows="3" placeholder="Brief product features and why buyers should choose this item..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-daraz-orange focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeProductModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-daraz-orange hover:bg-daraz-darkorange text-white text-xs font-bold transition shadow">
+                        Save Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl custom-scrollbar p-6">
+            <div class="flex justify-end">
+                <button onclick="closeQuickView()" class="text-slate-400 hover:text-slate-600 p-2">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script>
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'prod-1',
+                title: 'TWS Wireless Noise Cancelling Bluetooth Earbuds',
+                category: 'Electronics',
+                price: 2199,
+                originalPrice: 4500,
+                rating: 4.8,
+                badge: 'Hot Deal',
+                imageUrl: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'Ultra low latency, crystal clear audio calls, IPX5 water resistance, and up to 30 hours battery backup with fast charging case.',
+                clicks: 142
+            },
+            {
+                id: 'prod-2',
+                title: 'AMOLED Smart Watch with Heart Rate & SpO2 Monitor',
+                category: 'Electronics',
+                price: 3850,
+                originalPrice: 7200,
+                rating: 4.9,
+                badge: 'Top Rated',
+                imageUrl: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'HD AMOLED display, multiple fitness tracking sports modes, custom watch faces, and 10-day standby battery capacity.',
+                clicks: 89
+            },
+            {
+                id: 'prod-3',
+                title: 'Digital Touch Screen Air Fryer 4.5 Litre Capacity',
+                category: 'Home & Kitchen',
+                price: 8490,
+                originalPrice: 13990,
+                rating: 4.7,
+                badge: 'Best Seller',
+                imageUrl: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'Enjoy oil-free healthy cooking with 8 preset auto menu options, rapid hot air circulation technology, and non-stick basket.',
+                clicks: 210
+            },
+            {
+                id: 'prod-4',
+                title: 'Men Lightweight Breathable Cushion Running Shoes',
+                category: 'Fashion',
+                price: 1750,
+                originalPrice: 3200,
+                rating: 4.6,
+                badge: 'Limited Stock',
+                imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'High-density rubber sole, flexible mesh fabric, ergonomic sole support suitable for daily running, sports, and casual wear.',
+                clicks: 64
+            },
+            {
+                id: 'prod-5',
+                title: 'Vitamin C Brightening Facial Serum - 30ml',
+                category: 'Beauty & Care',
+                price: 890,
+                originalPrice: 1600,
+                rating: 4.8,
+                badge: 'Hot Deal',
+                imageUrl: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'Dermatologist tested formula rich in Hyaluronic Acid to fade dark spots, boost radiance, and keep skin deeply hydrated.',
+                clicks: 115
+            },
+            {
+                id: 'prod-6',
+                title: 'Mechanical RGB Backlit Gaming Keyboard (Blue Switches)',
+                category: 'Electronics',
+                price: 3200,
+                originalPrice: 5500,
+                rating: 4.7,
+                badge: 'New Arrival',
+                imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'Clicky tactile switches, detachable Type-C braided cable, anti-ghosting keys, and customizable RGB lighting modes.',
+                clicks: 73
+            },
+            {
+                id: 'prod-7',
+                title: 'Stainless Steel Vacuum Insulated Water Flask 1L',
+                category: 'Home & Kitchen',
+                price: 1120,
+                originalPrice: 1950,
+                rating: 4.9,
+                badge: 'Top Rated',
+                imageUrl: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'Keeps liquids hot for 12 hours or cold for 24 hours. Double wall insulation, leak-proof cap, rust-resistant grade steel.',
+                clicks: 52
+            },
+            {
+                id: 'prod-8',
+                title: 'Women Leather Crossbody Shoulder Handbag',
+                category: 'Fashion',
+                price: 2100,
+                originalPrice: 3800,
+                rating: 4.5,
+                badge: 'Best Seller',
+                imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
+                affiliateUrl: 'https://www.daraz.com.np',
+                description: 'Premium PU leather finish with multiple zipped compartments, adjustable shoulder strap, stylish gold hardware.',
+                clicks: 98
+            }
+        ];
+
+        let products = [];
+        let currentCategory = 'All';
+        let searchQuery = '';
+        let currentView = 'storefront'; // 'storefront', 'login', or 'admin'
+        
+        let isAdminAuthenticated = false;
+        let adminPassword = localStorage.getItem('daraz_admin_password') || 'subodh@1234';
+        let confirmCallback = null;
+
+        // Initialize App State
+        function initApp() {
+            const savedData = localStorage.getItem('daraz_affiliate_products');
+            if (savedData) {
+                try {
+                    products = JSON.parse(savedData);
+                } catch (e) {
+                    products = [...DEFAULT_PRODUCTS];
+                }
+            } else {
+                products = [...DEFAULT_PRODUCTS];
+                saveProductsToStorage();
+            }
+
+            if (sessionStorage.getItem('daraz_admin_logged_in') === 'true') {
+                isAdminAuthenticated = true;
+            }
+
+            updateAdminHeaderUI();
+            renderCategories();
+            renderStorefrontProducts();
+            renderAdminTable();
+            renderStats();
+            populateQuickSelect();
+            startFlashSaleTimer();
+        }
+
+        function updateAdminHeaderUI() {
+            const toggleText = document.getElementById('adminToggleText');
+            const toggleIcon = document.getElementById('adminToggleIcon');
+
+            if (currentView === 'admin') {
+                toggleText.innerText = 'Back to Website';
+                toggleIcon.className = 'fa-solid fa-store';
+            } else if (currentView === 'login') {
+                toggleText.innerText = 'Back to Store';
+                toggleIcon.className = 'fa-solid fa-arrow-left';
+            } else if (isAdminAuthenticated) {
+                toggleText.innerText = 'Admin Dashboard';
+                toggleIcon.className = 'fa-solid fa-unlock text-emerald-400';
+            } else {
+                toggleText.innerText = 'Admin Login';
+                toggleIcon.className = 'fa-solid fa-lock text-yellow-400';
+            }
+        }
+
+        function toggleAdminView() {
+            if (currentView === 'admin' || currentView === 'login') {
+                showStorefront();
+                return;
+            }
+
+            if (isAdminAuthenticated) {
+                showAdminDashboard();
+            } else {
+                showLoginPage();
+            }
+        }
+
+        function showLoginPage() {
+            currentView = 'login';
+            document.getElementById('storefrontView').classList.add('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('loginView').classList.remove('hidden');
+
+            document.getElementById('adminPasswordPageInput').value = '';
+            document.getElementById('adminAuthPageError').classList.add('hidden');
+
+            const toggleBtn = document.getElementById('adminToggleBtn');
+            toggleBtn.classList.replace('bg-slate-900', 'bg-daraz-orange');
+            toggleBtn.classList.replace('hover:bg-slate-800', 'hover:bg-daraz-darkorange');
+
+            updateAdminHeaderUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAdminDashboard() {
+            currentView = 'admin';
+            document.getElementById('storefrontView').classList.add('hidden');
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('adminView').classList.remove('hidden');
+
+            const toggleBtn = document.getElementById('adminToggleBtn');
+            toggleBtn.classList.replace('bg-slate-900', 'bg-daraz-orange');
+            toggleBtn.classList.replace('hover:bg-slate-800', 'hover:bg-daraz-darkorange');
+
+            renderAdminTable();
+            renderStats();
+            updateAdminHeaderUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showStorefront() {
+            currentView = 'storefront';
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('storefrontView').classList.remove('hidden');
+
+            const toggleBtn = document.getElementById('adminToggleBtn');
+            toggleBtn.classList.replace('bg-daraz-orange', 'bg-slate-900');
+            toggleBtn.classList.replace('hover:bg-daraz-darkorange', 'hover:bg-slate-800');
+
+            renderStorefrontProducts();
+            updateAdminHeaderUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const passwordInput = document.getElementById('adminPasswordPageInput').value;
+            const errorMsg = document.getElementById('adminAuthPageError');
+
+            if (passwordInput === adminPassword) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('daraz_admin_logged_in', 'true');
+                showToast('Welcome, Admin! Access Granted.', 'success');
+                showAdminDashboard();
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('daraz_admin_logged_in');
+            showToast('Logged out of Admin Dashboard', 'info');
+            showLoginPage();
+        }
+
+        function openChangePasswordModal() {
+            document.getElementById('currPassInput').value = '';
+            document.getElementById('newPassInput').value = '';
+            document.getElementById('confirmPassInput').value = '';
+            document.getElementById('changePasswordModal').classList.remove('hidden');
+        }
+
+        function closeChangePasswordModal() {
+            document.getElementById('changePasswordModal').classList.add('hidden');
+        }
+
+        function handleChangePassword(event) {
+            event.preventDefault();
+            const curr = document.getElementById('currPassInput').value;
+            const newP = document.getElementById('newPassInput').value;
+            const confirmP = document.getElementById('confirmPassInput').value;
+
+            if (curr !== adminPassword) {
+                showToast('Current password is incorrect!', 'error');
+                return;
+            }
+
+            if (newP !== confirmP) {
+                showToast('New passwords do not match!', 'error');
+                return;
+            }
+
+            adminPassword = newP;
+            localStorage.setItem('daraz_admin_password', newP);
+            closeChangePasswordModal();
+            showToast('Admin password updated successfully!', 'success');
+        }
+
+        function togglePasswordVisibility(inputId, eyeIconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(eyeIconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem('daraz_affiliate_products', JSON.stringify(products));
+            renderStats();
+            populateQuickSelect();
+        }
+
+        function renderCategories() {
+            const categories = ['All', ...new Set(products.map(p => p.category))];
+            const container = document.getElementById('categoryContainer');
+            
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === currentCategory;
+                return `
+                    <button onclick="filterByCategory('${cat}')" 
+                        class="px-4 py-2 rounded-full text-xs font-bold transition whitespace-nowrap ${
+                            isActive 
+                            ? 'bg-daraz-orange text-white shadow-md' 
+                            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterByCategory(cat) {
+            currentCategory = cat;
+            renderCategories();
+            renderStorefrontProducts();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (searchQuery) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderStorefrontProducts();
+        }
+
+        function handleMobileSearch() {
+            searchQuery = document.getElementById('mobileSearchInput').value.trim().toLowerCase();
+            renderStorefrontProducts();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            searchQuery = '';
+            renderStorefrontProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = 'All';
+            clearSearch();
+            renderCategories();
+        }
+
+        function getFilteredProducts() {
+            return products.filter(p => {
+                const matchesCategory = currentCategory === 'All' || p.category === currentCategory;
+                const matchesSearch = !searchQuery || 
+                    p.title.toLowerCase().includes(searchQuery) || 
+                    p.category.toLowerCase().includes(searchQuery) ||
+                    (p.description && p.description.toLowerCase().includes(searchQuery));
+                return matchesCategory && matchesSearch;
+            });
+        }
+
+        function renderStorefrontProducts() {
+            let filtered = getFilteredProducts();
+            const sortVal = document.getElementById('sortSelect').value;
+
+            if (sortVal === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyStorefrontState');
+            const badge = document.getElementById('productCountBadge');
+
+            badge.innerText = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                        
+                        <div class="relative aspect-square overflow-hidden bg-slate-100 cursor-pointer" onclick="openQuickView('${product.id}')">
+                            <img src="${product.imageUrl}" alt="${product.title}" 
+                                onerror="this.src='https://placehold.co/600x600/f8fafc/64748b?text=Daraz+Product'" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            
+                            <div class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow">
+                                -${discount}% OFF
+                            </div>
+
+                            ${product.badge ? `
+                                <div class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-yellow-400 text-[10px] font-bold px-2 py-0.5 rounded-md">
+                                    ${product.badge}
+                                </div>
+                            ` : ''}
+
+                            <div class="absolute inset-0 bg-slate-900/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <button class="bg-white text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl shadow-lg hover:bg-slate-50 transition">
+                                    <i class="fa-solid fa-eye mr-1"></i> Quick View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                                    <span class="font-medium text-daraz-orange uppercase tracking-wider text-[10px]">${product.category}</span>
+                                    <div class="flex items-center text-yellow-500 font-bold gap-1">
+                                        <i class="fa-solid fa-star text-[11px]"></i>
+                                        <span class="text-slate-700">${product.rating}</span>
+                                    </div>
+                                </div>
+
+                                <h3 onclick="openQuickView('${product.id}')" class="font-bold text-slate-800 text-sm hover:text-daraz-orange transition line-clamp-2 cursor-pointer mb-2">
+                                    ${product.title}
+                                </h3>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100">
+                                <div class="flex items-baseline gap-2 mb-3">
+                                    <span class="text-lg font-black text-slate-900">Rs. ${product.price.toLocaleString()}</span>
+                                    <span class="text-xs text-slate-400 line-through">Rs. ${product.originalPrice.toLocaleString()}</span>
+                                </div>
+
+                                <a href="${product.affiliateUrl}" target="_blank" rel="noopener noreferrer" 
+                                    onclick="registerClick('${product.id}')"
+                                    class="w-full bg-daraz-orange hover:bg-daraz-darkorange text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow flex items-center justify-center gap-2 group/btn">
+                                    <span>Buy on Daraz</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function registerClick(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (prod) {
+                prod.clicks = (prod.clicks || 0) + 1;
+                saveProductsToStorage();
+                showToast(`Redirecting to Daraz for "${prod.title.substring(0,25)}..."`, 'success');
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            const search = document.getElementById('adminTableSearch').value.toLowerCase();
+
+            const filtered = products.filter(p => 
+                p.title.toLowerCase().includes(search) || 
+                p.category.toLowerCase().includes(search) ||
+                p.affiliateUrl.toLowerCase().includes(search)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-slate-400">
+                            No products found in dashboard. Click "Add New Product" to get started.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="p-4 flex items-center gap-3 max-w-xs">
+                        <img src="${p.imageUrl}" class="w-10 h-10 rounded-lg object-cover bg-slate-100 border border-slate-200 shrink-0">
+                        <div class="truncate">
+                            <p class="font-bold text-slate-800 truncate" title="${p.title}">${p.title}</p>
+                            <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-medium">${p.badge || 'No Tag'}</span>
+                        </div>
+                    </td>
+                    <td class="p-4 text-slate-600 font-medium">${p.category}</td>
+                    <td class="p-4">
+                        <div class="font-bold text-slate-800">Rs. ${p.price.toLocaleString()}</div>
+                        <div class="text-[10px] text-slate-400 line-through">Rs. ${p.originalPrice.toLocaleString()}</div>
+                    </td>
+                    <td class="p-4 max-w-xs">
+                        <div class="flex items-center gap-2">
+                            <input type="text" readonly value="${p.affiliateUrl}" class="bg-slate-100 border border-slate-200 text-[11px] rounded px-2 py-1 text-slate-600 w-full truncate font-mono">
+                            <button onclick="copyToClipboard('${p.affiliateUrl}')" title="Copy Link" class="text-slate-400 hover:text-slate-700 p-1">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="p-4 text-center font-bold text-slate-700">${p.clicks || 0}</td>
+                    <td class="p-4 text-right whitespace-nowrap">
+                        <button onclick="openProductModal('${p.id}')" class="text-blue-600 hover:text-blue-800 bg-blue-50 px-2.5 py-1.5 rounded-lg text-xs font-semibold mr-1 transition">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                        </button>
+                        <button onclick="deleteProduct('${p.id}')" class="text-red-600 hover:text-red-800 bg-red-50 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderStats() {
+            document.getElementById('statTotalProducts').innerText = products.length;
+            
+            const totalClicks = products.reduce((acc, p) => acc + (p.clicks || 0), 0);
+            document.getElementById('statTotalClicks').innerText = totalClicks;
+
+            const categories = new Set(products.map(p => p.category));
+            document.getElementById('statTotalCategories').innerText = categories.size;
+
+            if (products.length > 0) {
+                const totalDiscountPct = products.reduce((acc, p) => {
+                    const disc = ((p.originalPrice - p.price) / p.originalPrice) * 100;
+                    return acc + disc;
+                }, 0);
+                const avgDisc = Math.round(totalDiscountPct / products.length);
+                document.getElementById('statAvgDiscount').innerText = `${avgDisc}%`;
+            } else {
+                document.getElementById('statAvgDiscount').innerText = '0%';
+            }
+        }
+
+        function populateQuickSelect() {
+            const select = document.getElementById('quickSelectProduct');
+            select.innerHTML = products.map(p => `<option value="${p.id}">${p.title} (Rs. ${p.price})</option>`).join('');
+            
+            if (products.length > 0) {
+                document.getElementById('quickAffiliateUrl').value = products[0].affiliateUrl;
+            }
+
+            select.onchange = function() {
+                const found = products.find(p => p.id === this.value);
+                if (found) {
+                    document.getElementById('quickAffiliateUrl').value = found.affiliateUrl;
+                }
+            };
+        }
+
+        function applyQuickLinkUpdate() {
+            const prodId = document.getElementById('quickSelectProduct').value;
+            const newUrl = document.getElementById('quickAffiliateUrl').value.trim();
+
+            if (!newUrl) {
+                showToast('Please enter a valid URL', 'error');
+                return;
+            }
+
+            const prod = products.find(p => p.id === prodId);
+            if (prod) {
+                prod.affiliateUrl = newUrl;
+                saveProductsToStorage();
+                renderAdminTable();
+                showToast(`Affiliate link for "${prod.title.substring(0,20)}..." updated successfully!`, 'success');
+            }
+        }
+
+        function openProductModal(productId = null) {
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('productForm');
+
+            form.reset();
+            removeSelectedImage();
+            switchImageTab('upload');
+
+            if (productId) {
+                const p = products.find(item => item.id === productId);
+                if (p) {
+                    title.innerText = 'Edit Affiliate Product';
+                    document.getElementById('editProductId').value = p.id;
+                    document.getElementById('formTitle').value = p.title;
+                    document.getElementById('formCategory').value = p.category;
+                    document.getElementById('formBadge').value = p.badge || 'Hot Deal';
+                    document.getElementById('formPrice').value = p.price;
+                    document.getElementById('formOriginalPrice').value = p.originalPrice;
+                    document.getElementById('formRating').value = p.rating;
+                    document.getElementById('formAffiliateUrl').value = p.affiliateUrl;
+                    document.getElementById('formDescription').value = p.description || '';
+                    
+                    if (p.imageUrl) {
+                        setImagePreview(p.imageUrl, 'Product Image');
+                    }
+                }
+            } else {
+                title.innerText = 'Add New Affiliate Product';
+                document.getElementById('editProductId').value = '';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function switchImageTab(tab) {
+            const uploadBtn = document.getElementById('tabUploadBtn');
+            const urlBtn = document.getElementById('tabUrlBtn');
+            const presetBtn = document.getElementById('tabPresetBtn');
+
+            const uploadArea = document.getElementById('imageUploadArea');
+            const urlArea = document.getElementById('imageUrlArea');
+            const presetArea = document.getElementById('imagePresetArea');
+
+            [uploadBtn, urlBtn, presetBtn].forEach(btn => {
+                btn.className = 'text-slate-500 font-medium hover:text-slate-700 pb-1 px-1';
+            });
+
+            uploadArea.classList.add('hidden');
+            urlArea.classList.add('hidden');
+            presetArea.classList.add('hidden');
+
+            if (tab === 'upload') {
+                uploadBtn.className = 'font-bold text-daraz-orange border-b-2 border-daraz-orange pb-1 px-1';
+                uploadArea.classList.remove('hidden');
+            } else if (tab === 'url') {
+                urlBtn.className = 'font-bold text-daraz-orange border-b-2 border-daraz-orange pb-1 px-1';
+                urlArea.classList.remove('hidden');
+            } else if (tab === 'preset') {
+                presetBtn.className = 'font-bold text-daraz-orange border-b-2 border-daraz-orange pb-1 px-1';
+                presetArea.classList.remove('hidden');
+            }
+        }
+
+        function handleImageFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (!file.type.startsWith('image/')) {
+                    showToast('Please select a valid image file', 'error');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    setImagePreview(e.target.result, file.name);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('imageUploadArea').classList.add('bg-orange-50', 'border-daraz-orange');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('imageUploadArea').classList.remove('bg-orange-50', 'border-daraz-orange');
+        }
+
+        function handleFileDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('imageUploadArea').classList.remove('bg-orange-50', 'border-daraz-orange');
+            
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                const file = e.dataTransfer.files[0];
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        setImagePreview(evt.target.result, file.name);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    showToast('Please drop an image file', 'error');
+                }
+            }
+        }
+
+        function handleUrlImageInput() {
+            const url = document.getElementById('formImageUrlInput').value.trim();
+            if (url) {
+                setImagePreview(url, 'Web Image');
+            } else {
+                removeSelectedImage();
+            }
+        }
+
+        function selectPresetImage(url, title) {
+            setImagePreview(url, title);
+        }
+
+        function setImagePreview(src, titleName = 'Product Photo') {
+            document.getElementById('formImageUrl').value = src;
+            document.getElementById('imagePreview').src = src;
+            document.getElementById('previewFileName').innerText = titleName;
+            document.getElementById('imagePreviewContainer').classList.remove('hidden');
+            document.getElementById('imageErrorMsg').classList.add('hidden');
+        }
+
+        function removeSelectedImage() {
+            document.getElementById('formImageUrl').value = '';
+            document.getElementById('formFileInput').value = '';
+            document.getElementById('formImageUrlInput').value = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+            document.getElementById('imagePreview').src = '';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const imageUrlVal = document.getElementById('formImageUrl').value.trim();
+            if (!imageUrlVal) {
+                document.getElementById('imageErrorMsg').classList.remove('hidden');
+                showToast('Please upload or select an image photo', 'error');
+                return;
+            }
+
+            const editId = document.getElementById('editProductId').value;
+            const titleVal = document.getElementById('formTitle').value.trim();
+            const categoryVal = document.getElementById('formCategory').value;
+            const badgeVal = document.getElementById('formBadge').value;
+            const priceVal = parseFloat(document.getElementById('formPrice').value);
+            const originalPriceVal = parseFloat(document.getElementById('formOriginalPrice').value);
+            const ratingVal = parseFloat(document.getElementById('formRating').value);
+            const affiliateUrlVal = document.getElementById('formAffiliateUrl').value.trim();
+            const descriptionVal = document.getElementById('formDescription').value.trim();
+
+            if (editId) {
+                const index = products.findIndex(p => p.id === editId);
+                if (index !== -1) {
+                    products[index] = {
+                        ...products[index],
+                        title: titleVal,
+                        category: categoryVal,
+                        badge: badgeVal,
+                        price: priceVal,
+                        originalPrice: originalPriceVal,
+                        rating: ratingVal,
+                        affiliateUrl: affiliateUrlVal,
+                        imageUrl: imageUrlVal,
+                        description: descriptionVal
+                    };
+                    showToast('Product updated successfully!', 'success');
+                }
+            } else {
+                const newProduct = {
+                    id: 'prod-' + Date.now(),
+                    title: titleVal,
+                    category: categoryVal,
+                    badge: badgeVal,
+                    price: priceVal,
+                    originalPrice: originalPriceVal,
+                    rating: ratingVal,
+                    affiliateUrl: affiliateUrlVal,
+                    imageUrl: imageUrlVal,
+                    description: descriptionVal,
+                    clicks: 0
+                };
+                products.unshift(newProduct);
+                showToast('New product added to storefront!', 'success');
+            }
+
+            saveProductsToStorage();
+            renderCategories();
+            renderAdminTable();
+            closeProductModal();
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirmModalTitle').innerText = title;
+            document.getElementById('confirmModalMessage').innerText = message;
+            confirmCallback = onConfirm;
+            document.getElementById('confirmModalActionBtn').onclick = function() {
+                if (confirmCallback) confirmCallback();
+                closeConfirmModal();
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        function deleteProduct(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            showConfirmModal(
+                'Delete Product',
+                `Are you sure you want to remove "${p.title}"?`,
+                () => {
+                    products = products.filter(item => item.id !== productId);
+                    saveProductsToStorage();
+                    renderCategories();
+                    renderAdminTable();
+                    showToast('Product deleted', 'info');
+                }
+            );
+        }
+
+        function openQuickView(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const discount = Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
+            const content = document.getElementById('quickViewContent');
+
+            content.innerHTML = `
+                <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+                    <img src="${p.imageUrl}" alt="${p.title}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-daraz-orange uppercase tracking-wider">${p.category}</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1 mb-2">${p.title}</h2>
+                        
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700">${p.rating} / 5.0 Rating</span>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-2xl mb-4 border border-slate-200">
+                            <div class="text-xs text-slate-500 mb-1">Daraz Promo Price</div>
+                            <div class="flex items-baseline gap-3">
+                                <span class="text-2xl font-black text-slate-900">Rs. ${p.price.toLocaleString()}</span>
+                                <span class="text-sm text-slate-400 line-through">Rs. ${p.originalPrice.toLocaleString()}</span>
+                                <span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded">Save ${discount}%</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                            ${p.description || 'Verified product deal listed on Daraz. Grab this discount while stock lasts.'}
+                        </p>
+                    </div>
+
+                    <a href="${p.affiliateUrl}" target="_blank" rel="noopener noreferrer" 
+                        onclick="registerClick('${p.id}')" 
+                        class="w-full bg-daraz-orange hover:bg-daraz-darkorange text-white font-bold py-3 px-6 rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2">
+                        <span>Buy Directly on Daraz</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            `;
+
+            document.getElementById('quickViewModal').classList.remove('hidden');
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(products, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `daraz_affiliate_backup_${Date.now()}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast('Backup JSON downloaded successfully!', 'success');
+        }
+
+        function resetToDefaults() {
+            showConfirmModal(
+                'Reset Catalogue',
+                'Are you sure you want to reset back to initial sample products? All custom products will be replaced.',
+                () => {
+                    products = [...DEFAULT_PRODUCTS];
+                    saveProductsToStorage();
+                    renderCategories();
+                    renderAdminTable();
+                    showToast('Reset to default sample products', 'info');
+                }
+            );
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Affiliate link copied to clipboard!', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-slate-900 border-emerald-500' : type === 'error' ? 'bg-red-900 border-red-500' : 'bg-slate-900 border-daraz-orange';
+            const icon = type === 'success' ? 'fa-check-circle text-emerald-400' : type === 'error' ? 'fa-triangle-exclamation text-red-400' : 'fa-circle-info text-daraz-orange';
+
+            toast.className = `${bgColor} border-l-4 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-sm"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function startFlashSaleTimer() {
+            let hours = 8, minutes = 42, seconds = 19;
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        if (hours < 0) hours = 23;
+                    }
+                }
+                document.getElementById('timerHours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('timerMinutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('timerSeconds').innerText = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        // Initialize on page load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
